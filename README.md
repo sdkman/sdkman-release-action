@@ -17,7 +17,7 @@ This GitHub Action simplifies the process of releasing new candidate versions to
 
 This action publishes to **sdkman-state** (`https://state.sdkman.io`), the SDKMAN! service that holds candidate version state. Before using it, you need:
 
-1. An sdkman-state vendor account (email and password), issued by the SDKMAN! team. See the [SDKMAN! Vendor Onboarding Process](https://github.com/sdkman/sdkman-cli/wiki/Vendor-onboarding-process).
+1. An sdkman-state vendor account (email and password), issued by the SDKMAN! team. See [Vendor Onboarding](https://github.com/sdkman/sdkman-state/wiki/Vendor-Onboarding).
 2. Your candidate registered in sdkman-state and authorised for your vendor account.
 3. Your release artifacts publicly accessible via an `https://` URL.
 
@@ -55,7 +55,7 @@ Publishing is an upsert on candidate, version and platform: re-running a job for
 | `checksum-md5`     | no       |                           | Hex, 32 chars                                                            |
 | `checksum-sha-256` | no       |                           | Hex, 64 chars                                                            |
 | `checksum-sha-512` | no       |                           | Hex, 128 chars                                                           |
-| `tags`             | no       |                           | Comma- and/or newline-separated list, e.g. `stable` or `latest, 3.x`     |
+| `tags`             | no       |                           | Comma- and/or newline-separated list: `stable`, `latest` or both         |
 | `visible`          | no       | `true`                    | `true` / `false`                                                         |
 | `backend`          | no       | `https://state.sdkman.io` | Trailing `/` is stripped. `http://` is permitted (local testing)         |
 
@@ -78,6 +78,8 @@ The v0 identifiers are not translated. See the [platform mapping](#migrating-fro
 ## Tags and visibility
 
 `tags` assigns tags to the version. Separate tags with commas, newlines or both. Surrounding whitespace and empty entries are ignored.
+
+sdkman-state accepts only `stable` and `latest`. Any other tag, including the retired `lts`, is rejected and the step fails. See [Tags, `latest` and the Default Version](https://github.com/sdkman/sdkman-state/wiki/Tags-and-Defaults).
 
 - The `stable` tag makes the version the candidate's default version.
 - The `latest` tag marks the candidate's newest, bleeding-edge release. Every candidate should tag each new release `latest`, including pre-releases and release candidates, so users can always find the newest version.
